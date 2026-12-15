@@ -5,6 +5,7 @@ Run from the project folder:  streamlit run gui/app.py
 
 import html
 import json
+from base64 import b64encode
 import random
 import re
 import unicodedata
@@ -266,6 +267,23 @@ def concrete_tab():
 # Part B: flowers
 # ----------------------------------------------------------------------------------------------
 
+def show_image(image, caption, max_side=600):
+    """Show an RGB array as an embedded JPEG (works without Streamlit's media server)."""
+    height, width = image.shape[:2]
+    scale = min(1, max_side / max(height, width))
+    preview = cv2.resize(image, (max(1, round(width * scale)), max(1, round(height * scale))),
+                         interpolation=cv2.INTER_AREA) if scale < 1 else image
+    ok, encoded = cv2.imencode(".jpg", cv2.cvtColor(preview, cv2.COLOR_RGB2BGR))
+    if not ok:
+        st.warning("The image could not be displayed.")
+        return
+    data = b64encode(encoded.tobytes()).decode("ascii")
+    st.html(f'<figure style="margin:0;max-width:320px"><img src="data:image/jpeg;base64,{data}" '
+            f'alt="{html.escape(caption)}" style="width:100%;height:auto;border-radius:0.5rem">'
+            f'<figcaption style="text-align:center;opacity:0.7;font-size:0.9rem">{html.escape(caption)}'
+            '</figcaption></figure>')
+
+
 def flower_tab():
     st.subheader("Classify a flower photo")
     models = get_models({"Logistic Regression": "flowers_logistic_regression.joblib",
@@ -295,9 +313,12 @@ def flower_tab():
         return
 
     left, right = st.columns([1, 1])
-    left.image(image, caption="Input photo" + (f" (true class: {actual})" if actual else ""),
-               width="stretch")
-    right.image(resize_rgb(image), caption="What the models see (64×64)", width="stretch")
+    with left:
+        show_image(image, "Input photo" + (f" (true class: {actual})" if actual else ""))
+    with right:
+        # nearest-neighbour upscaling so the 64×64 pixels stay visible
+        small = cv2.resize(resize_rgb(image), (320, 320), interpolation=cv2.INTER_NEAREST)
+        show_image(small, "What the models see (64×64)")
 
     st.markdown("#### Predictions")
     probabilities = {}
