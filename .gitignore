@@ -1,0 +1,10 @@
+.venv/
+.venv-temp/
+__pycache__/
+.ipynb_checkpoints/
+datasets/*
+!datasets/.gitkeep
+!datasets/concrete/
+datasets/concrete/*
+!datasets/concrete/Concrete_Data.xls
+!datasets/concrete/Concrete_Readme.txt

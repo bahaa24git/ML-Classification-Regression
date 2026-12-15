@@ -1,0 +1,96 @@
+{
+  "raw_files": {
+    "daisy": 633,
+    "dandelion": 898,
+    "roses": 641,
+    "sunflowers": 699,
+    "tulips": 799
+  },
+  "images_kept": 3666,
+  "unreadable": [],
+  "same_class_duplicates_removed": [
+    "sunflowers/15066430311_fb57fa92b0_m.jpg",
+    "sunflowers/15072973261_73e2912ef2_n.jpg"
+  ],
+  "conflicting_duplicates_removed": [
+    "roses/15922772266_1167a06620.jpg",
+    "tulips/15922772266_1167a06620.jpg"
+  ],
+  "resize": [
+    64,
+    64
+  ],
+  "split": {
+    "train": {
+      "daisy": 443,
+      "dandelion": 628,
+      "roses": 448,
+      "sunflowers": 488,
+      "tulips": 559,
+      "TOTAL": 2566
+    },
+    "validation": {
+      "daisy": 95,
+      "dandelion": 135,
+      "roses": 96,
+      "sunflowers": 104,
+      "tulips": 120,
+      "TOTAL": 550
+    },
+    "test": {
+      "daisy": 95,
+      "dandelion": 135,
+      "roses": 96,
+      "sunflowers": 105,
+      "tulips": 119,
+      "TOTAL": 550
+    }
+  },
+  "selected": {
+    "Logistic Regression": {
+      "features": "hog_color",
+      "param": "C=0.003"
+    },
+    "KNN": {
+      "features": "color",
+      "param": "k=15, uniform"
+    },
+    "K-Means": {
+      "features": "color + StandardScaler + PCA(10)",
+      "n_clusters": 10
+    }
+  },
+  "cluster_to_label": {
+    "0": "dandelion",
+    "1": "daisy",
+    "2": "dandelion",
+    "3": "dandelion",
+    "4": "tulips",
+    "5": "sunflowers",
+    "6": "dandelion",
+    "7": "dandelion",
+    "8": "roses",
+    "9": "daisy"
+  },
+  "kmeans_test_silhouette": 0.1356244683265686,
+  "test": {
+    "Logistic Regression": {
+      "accuracy": 0.58,
+      "macro precision": 0.5841,
+      "macro recall": 0.5732,
+      "macro F1": 0.575
+    },
+    "KNN": {
+      "accuracy": 0.4982,
+      "macro precision": 0.4995,
+      "macro recall": 0.491,
+      "macro F1": 0.484
+    },
+    "K-Means (mapped)": {
+      "accuracy": 0.3491,
+      "macro precision": 0.3787,
+      "macro recall": 0.3401,
+      "macro F1": 0.3228
+    }
+  }
+}

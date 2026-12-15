@@ -1,0 +1,48 @@
+{
+  "feature_order": [
+    "cement",
+    "slag",
+    "fly_ash",
+    "water",
+    "superplasticizer",
+    "coarse_aggregate",
+    "fine_aggregate",
+    "age_days"
+  ],
+  "raw_rows": 1030,
+  "duplicates_removed": 25,
+  "rows_used": 1005,
+  "split_sizes": {
+    "train": 703,
+    "validation": 150,
+    "test": 152
+  },
+  "selected_knn": {
+    "n_neighbors": 5,
+    "weights": "distance"
+  },
+  "validation": {
+    "Linear Regression": {
+      "MAE": 9.3325,
+      "RMSE": 11.6544,
+      "R2": 0.4882
+    },
+    "KNN Regressor": {
+      "MAE": 7.1261,
+      "RMSE": 9.5207,
+      "R2": 0.6584
+    }
+  },
+  "test": {
+    "Linear Regression": {
+      "MAE": 7.8241,
+      "RMSE": 9.3881,
+      "R2": 0.6272
+    },
+    "KNN Regressor": {
+      "MAE": 6.2035,
+      "RMSE": 8.4129,
+      "R2": 0.7006
+    }
+  }
+}

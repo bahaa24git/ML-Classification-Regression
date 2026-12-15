@@ -1,0 +1,61 @@
+{
+  "raw_rows": 21064,
+  "rows_kept": 20057,
+  "split": {
+    "train": {
+      "Negative": 5243,
+      "Neutral": 4822,
+      "Positive": 3121,
+      "Mixed": 853,
+      "TOTAL": 14039
+    },
+    "validation": {
+      "Negative": 1124,
+      "Neutral": 1034,
+      "Positive": 669,
+      "Mixed": 182,
+      "TOTAL": 3009
+    },
+    "test": {
+      "Negative": 1124,
+      "Neutral": 1033,
+      "Positive": 669,
+      "Mixed": 183,
+      "TOTAL": 3009
+    }
+  },
+  "selected": {
+    "Logistic Regression": {
+      "max_features": 10000,
+      "ngram": "(1, 1)",
+      "vocabulary_size": 10000,
+      "class_weight": "balanced",
+      "C": 1.0,
+      "val_macro_f1": 0.597645642294423
+    },
+    "Linear SVM": {
+      "max_features": 20000,
+      "ngram": "(1, 2)",
+      "vocabulary_size": 20000,
+      "class_weight": "balanced",
+      "C": 0.3,
+      "val_macro_f1": 0.5935785090977568
+    }
+  },
+  "test": {
+    "Logistic Regression": {
+      "accuracy": 0.7022,
+      "macro precision": 0.6071,
+      "macro recall": 0.6118,
+      "macro F1": 0.6061,
+      "weighted F1": 0.7117
+    },
+    "Linear SVM": {
+      "accuracy": 0.7321,
+      "macro precision": 0.6091,
+      "macro recall": 0.5993,
+      "macro F1": 0.6023,
+      "weighted F1": 0.7253
+    }
+  }
+}
